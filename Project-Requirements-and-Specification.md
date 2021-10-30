@@ -4,6 +4,9 @@ Vidol is a K-POP-related web service that helps idol fans enjoy their favorite i
 # Document Revision History
 
        Rev. 1.0 2021-10-16 - initial version
+       Rev. 1.1 2021-10-30
+
+
 
 # Customer
 
