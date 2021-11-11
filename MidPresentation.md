@@ -30,7 +30,8 @@ Show overall website navigation and frontend UI
 2. User inputs ID and password.
 3. Upon login success, the user enters `Main Page`.
 4. On `Main Page`, the user clicks idol ranking and redirects to `Idol Ranking Page`.
-5. Go back to `Main Page` and the user search specific idol (IU).
-6. `Search Result Page` of IU shows up and we can see crawled data of IU (Feature 1)
-7. Click the idol-like button and leave a comment and check whether it can be seen on `My Page`.
-8. Moves to `Video Indexing Page` and show how video indexing works.
+5. Go back to `Main Page` and the user search a specific idol group (Red velvet).
+6. `Search Result Page(/search/group/:id)` of Red Velvet shows up and we can see crawled data of Red Velvet (Feature 1)
+7. If click a specific member(Seulgi) of the group, We can get members' information in `Search Result Page(/search/:id)`.
+8. Click the idol-like button and leave a comment and check whether it can be seen on `My Page`.
+9. Moves to `Video Indexing Page` and show how video indexing works.
