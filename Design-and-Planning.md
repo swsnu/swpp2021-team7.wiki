@@ -2,8 +2,8 @@
 
 ## **Document Revision History**
 
-Rev. 1.0 2021-10-30 - initial version
-Rev. 1.1 2021-11-13
+ Rev. 1.0 2021-10-30 - initial version
+ Rev. 1.1 2021-11-13
 
 ## **Member**
 
