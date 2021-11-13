@@ -3,6 +3,7 @@
 ## **Document Revision History**
 
 Rev. 1.0 2021-10-30 - initial version
+Rev. 1.1 2021-11-13
 
 ## **Member**
 
@@ -104,13 +105,13 @@ The functionality and requirement for each page are as follows:
 | search-button          | Button |
 
 - User can check the top 10 idol search rankings in `HotRankingList`
-- User can click one of the idol in the `HotRankingList`. When user clicks one of the idol in the `HotRankingList`, user is redirected to `Search Result Page('/search/:id')`
+- User can click one of the idol in the `HotRankingList`. When user clicks one of the idol in the `HotRankingList`, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
 - User can click `go-rank-button` button. When user clicks `go-rank-button` button, user is redirected to `Ranking Page('/rank')`
 - User can type idol search keyword in `search-input` input and click `search-button` button
 - After searching, user can check the search result list
-- User can click one of the search result list. When user clicks one one of the search result list, user is redirected to `Search Result Page('/search/:id')`
+- User can click one of the search result list. When user clicks one one of the search result list, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
 
-2-2. Search Result Page ('/search/:id')
+2-2. Search Result Page ('/search/:id' or '/search/group/:id')
 
 | Field name             | Type   |
 | ---------------------- | ------ |
@@ -139,7 +140,7 @@ The functionality and requirement for each page are as follows:
 
 2-3. Ranking Page ('/rank')
 - Users can check all the idol search rankings
-- User can click one of the idol in the page. When user clicks one of the idol, user is redirected to `Search Result Page('/search/:id')`
+- User can click one of the idol in the page. When user clicks one of the idol, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
 
 #### 3. **Video Indexing**
 
@@ -221,13 +222,13 @@ The functionality and requirement for each page are as follows:
 - Users can check my activities in `My Page('/mypage/:id')`
 - User can go to `Main page('/')` by clicking `go-back`
 - Users can see their favorite idols list in `List of my idols`
-- When user clicks one of the idol in `List of my idols`, user is redirected to `Search Result Page('/search/:id')`
+- When user clicks one of the idol in `List of my idols`, user is redirected to `Search Result Page('/search/:id or '/search/group/:id'')`
 - When user clicks `cancel-like` button next to idol's name, that idol is removed from `List of my idols` and user redirects to updated page.
 - Users can see their scraped articles list in `Scraped articles`
-- When user clicks one of the articles in `Scraped articles`, user is redirected to `Search Result Page('/search/:id')` where that article exists
+- When user clicks one of the articles in `Scraped articles`, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')` where that article exists
 - When user clicks `delete-article` button next to article, that article is removed from `Scraped articles` and user redirects to updated page
 - Users can see their comments in `My Comments`
-- When user clicks comment's content, user is redirected to `Search Result Page('/search/:id')`
+- When user clicks comment's content, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
 
 ### **Controller** <br />
 
@@ -248,7 +249,7 @@ Algorithms required for implementation are written below, based on their compone
 2. HotRankingList
 - `onClickGoRankButton()`: Redirect to `Ranking Page ('/rank')`
 3. RankItem
-- `onClickName()`: Redirect to `Search Result Page ('/search/:id')`
+- `onClickName()`: Redirect to `Search Result Page ('/search/:id' or '/search/group/:id')`
 4. SearchResult
 - `onClickGoVideoIndexingButton()`: Redirect to `Video Indexing Page ('/video')`
 - `onClickIdolLikeButton()` : Call backend API(POST /:user_id/idols/:idol_id)
@@ -263,12 +264,12 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickBackButton()` : Redirect to `Main Page('/')`
 9. FavoriteIdol
 - `onClickCancelIdolButton()` : Call backend API(DELETE /:user_id/idols/:idol_id) and redirect to `My Page(/mypage/:id)`
-- `onClickFavoriteIdol()` : Redirect to `Search Result Page('/search/:id')` of selected Idol.
+- `onClickFavoriteIdol()` : Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` of selected Idol.
 10. Article
 - `onClickDeleteArticleButton()`: Call backend API(DELETE /:user_id/articles/:article_id) and redirect to `My Page(/mypage/:id)`
-- `onClickScrapedArticle()`: Redirect to `Search Result Page('/search/:id')` of selected article.
+- `onClickScrapedArticle()`: Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` of selected article.
 11. MyComment
-- `onClickMyComment()`: Redirect to `Search Result Page('/search/:id')` where my comment at.
+- `onClickMyComment()`: Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` where my comment at.
 12. VideoIndexingEntry
 - `onClickCutScenes`: Call backend API (POST /video/scene) and redirect to Scene Cut Result page (/video/result) when getting response.
 - `onClickExtractIdol`: Redirect to Search Idol page for video indexing (/video/search)
