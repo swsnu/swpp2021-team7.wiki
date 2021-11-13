@@ -5,6 +5,7 @@ Vidol is a K-POP-related web service that helps idol fans enjoy their favorite i
 
        Rev. 1.0 2021-10-16 - initial version
        Rev. 1.1 2021-10-30
+       Rev. 1.2 2021-11-13
 
 
 
@@ -474,28 +475,7 @@ Specifically, Vidol can give the best user experience for those
    - Articles appear with only titles when user scrolls down
    - When the user scrapped nothing, nothing appears
 
-#### 2.2 Move to Search Result Page
-
-- Meta specs
-
-| Index        | Content                                                      |
-| ------------ | ------------------------------------------------------------ |
-| FeatureName  | List of user's scraped articles                              |
-| Actors       | User                                                         |
-| Precondition | User is on ``My Page('/mypage/:id')`` and on scraped articles section |
-
-- Scenario
-
- - **GIVEN** the user is on the ```Scraped articles```
- - **WHEN** the user click article name
- - **THEN** user is redirected to article page in `Search Result Page('/search/:id', '/search/group/:id')` and see article of idol.
-
-
-- Acceptance Test
- - The loader appears when clicking the article and the user gets redirected to Search Result Page('/search/:id', '/search/group/:id').
-
-
-#### 2.3 Cancel scrap
+#### 2.2 Cancel scrap
 
 - Meta specs
 
