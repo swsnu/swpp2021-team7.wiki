@@ -6,6 +6,7 @@ Vidol is a K-POP-related web service that helps idol fans enjoy their favorite i
        Rev. 1.0 2021-10-16 - initial version
        Rev. 1.1 2021-10-30
        Rev. 1.2 2021-11-13
+       Rev. 1.3 2021-12-11
 
 
 
@@ -120,20 +121,20 @@ Specifically, Vidol can give the best user experience for those
 
   | Index        | Content                                                      |
   | ------------ | :----------------------------------------------------------- |
-  | FeatureName  | User can click each idol that comes up as a result of a search and be redirected to `Search Result Page('/search/:id', '/search/group/:id')` |
+  | FeatureName  | User can click each idol that comes up as a result of a search and be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` |
   | Actors       | User                                                         |
   | Precondition | User is on `Main Page('/')`, User types a search keyword and clicks `search-button` button and get results(results' length > 0) |
 
 - Scenario
   - **GIVEN** the User is on `Main Page('/')` and get search results
   - **WHEN** the User clicks one of the idols in the search results
-  - **THEN** the User shuold be redirected to `Search Result Page('/search/:id', '/search/group/:id')` containing idol information
+  - **THEN** the User shuold be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` containing idol information
 
 - Acceptance test
 
   - **GIVEN** the User is on `Main Page('/')` and there are one more search results
   - **WHEN** the User clicks "IU" in the search results
-  - **THEN** the User shuold be redirected to `Search Result Page('/search/:id', '/search/group/:id')` containing "IU" information
+  - **THEN** the User shuold be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` containing "IU" information
 
 ### 2. Ranking
 
@@ -143,7 +144,7 @@ Specifically, Vidol can give the best user experience for those
 
   | Index        | Content                                                      |
   | ------------ | :----------------------------------------------------------- |
-  | FeatureName  | User can click each idol in `Hottest idol tab` and be redirected to `Search Result Page('/search/:id', '/search/group/:id')` |
+  | FeatureName  | User can click each idol in `Hottest idol tab` and be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` |
   | Actors       | User                                                         |
   | Precondition | User is on `Main Page('/')`                                  |
 
@@ -151,12 +152,12 @@ Specifically, Vidol can give the best user experience for those
 
   - **GIVEN** the User is on `Main Page('/')`
   - **WHEN** the User clicks one of the idols in `Hottest idol tab`
-  - **THEN** the User shuold be redirected to `Search Result Page('/search/:id', '/search/group/:id')` containing idol information
+  - **THEN** the User shuold be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` containing idol information
 
 - Acceptance test
   - **GIVEN** the User is on `Main Page('/')` and there is "IU" in `Hottest idol tab`
   - **WHEN** the User clicks "IU" in `Hottest idol tab`
-  - **THEN** the User shuold be redirected to `Search Result Page('/search/:id', '/search/group/:id')` containing "IU" information
+  - **THEN** the User shuold be redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` containing "IU" information
 
 #### 2.1 Move to Ranking Page
 
@@ -244,19 +245,19 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | :----------------------------------------- |
   | FeatureName  | User can see contents                      |
   | Actors       | User                                       |
-  | Precondition | User is on `Search Result Page('/search/:id', '/search/group/:id')` |
+  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')` |
 
 - Scenario
 
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')`
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN**
-  - **THEN** the User should see crawled information from Internet, SNS, Youtube and shared indexed video.
+  - **THEN** the User should see crawled information from Internet, Twitter, Youtube and shared indexed video.
 
 
 - Acceptance test
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')`
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN**
-  - **THEN** the User should see `info from Internet tab`, `info from SNS tab`, `info from Youtube tab`, `shared indexed video tab`.
+  - **THEN** the User should see `info from Internet tab`, `info from Twitter tab`, `info from Youtube tab`, `shared indexed video tab`.
 
 ### 2. Comment
 
@@ -267,11 +268,11 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | :---------------------------------------------------------- |
   | FeatureName  | User can type a comment or like comment                     |
   | Actors       | User                                                        |
-  | Precondition | User logged in , User is on `Search Result Page('/search/:id', '/search/group/:id')` |
+  | Precondition | User logged in , User is on `Search Result Page('/search/main/:id', '/search/group/:id')` |
 
 - Scenario
 
-  - **GIVEN** the user is on `Search Result Page('/search/:id', '/search/group/:id')`
+  - **GIVEN** the user is on `Search Result Page('/search/main/:id', '/search/group/:id')`
   - **WHEN** the user types content in `comment-input` input and clicks `comment-create` button
   - **THEN** the user's comment is added to the page.
   
@@ -284,30 +285,8 @@ Specifically, Vidol can give the best user experience for those
   - The comment is saved in the server after the user clicks create button and the comment is added at the top of comments.
   - When the user not logged in clicks create button, an alert message is out and the user is redirected to the login page('/login').
 
-#### 2.2  Like comment
-- Meta specs
 
-  | Index        | Content                                                     |
-  | ------------ | :---------------------------------------------------------- |
-  | FeatureName  | User can type a comment or like comment                     |
-  | Actors       | User                                                        |
-  | Precondition | User logged in , User is on `Search Result Page('/search/:id', '/search/group/:id')` |
-
-- Scenario
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')`
-  - **WHEN** the User clicks `comment-like` button next to a comment
-  - **THEN** Likes on the comment increase by 1.
-
-- Exceptions
-    - The user already clicked like on the comment.
-
-- Acceptance test
-  - When the user clicks a button on the comment not clicked like on before, the request is handled and the number of likes increases by 1.
-  - The 'comment-like' button does not appear on the comments user wrote.
-  - When the user clicks a button on the comment already the user clicked like on, an alert message appears and the request is not handled.
-
-
-#### 2.3 Edit comment
+#### 2.2 Edit comment
 
 - Meta specs
 
@@ -315,11 +294,11 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | :----------------------------------------------------------- |
   | FeatureName  | User can edit a comment                                      |
   | Actors       | User                                                         |
-  | Precondition | User logged in , User is on `Search Result Page('/search/:id', '/search/group/:id')`, User is author of comment |
+  | Precondition | User logged in , User is on `Search Result Page('/search/member/:id', '/search/group/:id')`, User is author of comment |
 
 - Scenario
 
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')` and  the User is author of the comment
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and  the User is author of the comment
   - **WHEN** the User clicks `comment-edit` button next to the comment
   - **THEN** the comment becomes editable.<br><br>
   - **GIVEN** the User is author of the comment and the comment is editable
@@ -333,7 +312,7 @@ Specifically, Vidol can give the best user experience for those
   - When the user clicks 'comment-edit', the comment field appears with an input tag.
   - When confirming editing with empty content, an alert message appears and nothing is done.
 
-#### 2.4 Delete comment
+#### 2.3 Delete comment
 
 - Meta specs
 
@@ -345,15 +324,15 @@ Specifically, Vidol can give the best user experience for those
 
 - Scenario
 
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')` and  the User is author of the comment
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and  the User is author of the comment
   - **WHEN** the User clicks `comment-delete` button next to the comment
   - **THEN** `delete-comment-confirm` pops up.<br><br>
-  - **GIVEN** the `delete-comment-confirm` poped up on `Search Result Page('/search/:id', '/search/group/:id')`
+  - **GIVEN** the `delete-comment-confirm` poped up on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN** the User clicks `confirm` button
   - **THEN** the comment is deleted.
 
 - Acceptance test
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')` and  User is author of comment1
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and  User is author of comment1
   - **WHEN** the User clicks `comment-delete` button next to the comment1
   - **THEN** confirm[Are you sure to delete this comment?] pops up.<br><br>
   - **GIVEN** the `delete-comment-confirm` poped up on `Search Result Page('/search/:id', '/search/group/:id')`
@@ -370,11 +349,11 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | :----------------------------------------------------------- |
   | FeatureName  | User can click `go-video-indexing-button` and be redirected to `Video Indexing Page('/video')` |
   | Actors       | User                                                         |
-  | Precondition | User is on `Search Result Page('/search/:id', '/search/group/:id')`                   |
+  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')`                   |
 
 - Scenario
 
-  - **GIVEN** the User is on `Search Result Page('/search/:id', '/search/group/:id')`
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN** the User clicks `go-video-indexing-button` button
   - **THEN** the User should be redirected to `Video Indexing Page('/video')`.
 
@@ -429,10 +408,10 @@ Specifically, Vidol can give the best user experience for those
 
    - **GIVEN** the user is on the ```List of my idols```
    - **WHEN** the user clicks one idol
-   - **THEN** user is redirected to  `Search Result Page('/search/:id', '/search/group/:id')` and see specific information of the idol.
+   - **THEN** user is redirected to  `Search Result Page('/search/member/:id', '/search/group/:id')` and see specific information of the idol.
 
 - Acceptance Test
-   - When clicking one idol, loader appears and the user is redirected to Search Result Page('/search/:id', '/search/group/:id').
+   - When clicking one idol, loader appears and the user is redirected to Search Result Page('/search/member/:id', '/search/group/:id').
 
 #### 1.3 Cancel like
 
@@ -511,7 +490,7 @@ Specifically, Vidol can give the best user experience for those
 
    - **GIVEN** the user is on the ``My Page('/mypage/:id')``  
    - **WHEN** the user scroll down to see ```My Comments ```
-   - **THEN** appear list of comments which is in the `Search Result Page('/search/:id', '/search/group/:id')`
+   - **THEN** appear list of comments which is in the `Search Result Page('/search/member/:id', '/search/group/:id')`
 
 - Acceptance test
    - The comments user wrote appears with the format of '[idol] comment'.
@@ -531,10 +510,10 @@ Specifically, Vidol can give the best user experience for those
 
    - **GIVEN** the user is on the ```My Comments```
    - **WHEN** the user click comment content
-   - **THEN** the user is redirected to `Search Result Page('/search/:id', '/search/group/:id')` of idol and can delete or edit their comment
+   - **THEN** the user is redirected to `Search Result Page('/search/member/:id', '/search/group/:id')` of idol and can delete or edit their comment
 
 - Acceptance Test
-   - When the user clicks a comment, the loader appears and the user gets redirected to  `Search Result Page('/search/:id', '/search/group/:id')`
+   - When the user clicks a comment, the loader appears and the user gets redirected to  `Search Result Page('/search/member/:id', '/search/group/:id')`
 
 ---
 
@@ -657,7 +636,7 @@ Specifically, Vidol can give the best user experience for those
   - **THEN** the search result with each idol's availability(of the pre-trained model) appears
 
 - Exceptions
-  - The keyword has less than 2 letters
+  - The keyword has less than 1 letters
 
 - Acceptance test
   - When the user clicks the search button, a list of idols matching the keyword appears at the bottom of the search bar
