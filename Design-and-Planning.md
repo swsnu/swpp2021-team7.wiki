@@ -4,6 +4,7 @@
 
 *  Rev. 1.0 2021-10-30 - initial version
 *  Rev. 1.1 2021-11-13
+*  Rev. 1.2 2021-12-11
 
 ## **Member**
 
@@ -73,26 +74,6 @@ The functionality and requirement for each page are as follows:
 - If the value of  `signup-email-input` is conflict with exist accounts list from database, remain on the `signup page` and show the error message to user.
 - If there is no problem in all fields, create the account by the values in the form and redirect to `signin page`.
 
-1-3. Find Account Page ('/sign/findAccount')
-
-| Field name  | Type |
-| ------------- | ------------- |
-| find-account-email-input  | email (regex) |
-| find-account-submit-button  | Button (form submit)  |
-| find-account-login-button  | Button |
-| find-account-account-create-button  | Button |
-
-
-- User can find his/her account.
-- User can type email in `find-account-email-input`
-- If the value of email in `find-account-email-input` is invalid through regex format, show the error message to the user.
-- User can submit the form by click `find-account-submit-button`
-- After click `find-account-submit-button`, check the email value exists in database.
-- If exists, send a verification mail to the email address that a value of `find-account-email-input`.
-- If not exist, show the error message to the user.
-- If user have had an account already, click `find-account-login-button` and redirect to `signin page`.
-- If user wanted to create new account, click `find-account-create-button` and redirect to `signup page`.
-
 
 #### **2. Search & Ranking**
 
@@ -105,11 +86,11 @@ The functionality and requirement for each page are as follows:
 | search-button          | Button |
 
 - User can check the top 10 idol search rankings in `HotRankingList`
-- User can click one of the idol in the `HotRankingList`. When user clicks one of the idol in the `HotRankingList`, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
+- User can click one of the idol in the `HotRankingList`. When user clicks one of the idol in the `HotRankingList`, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 - User can click `go-rank-button` button. When user clicks `go-rank-button` button, user is redirected to `Ranking Page('/rank')`
 - User can type idol search keyword in `search-input` input and click `search-button` button
 - After searching, user can check the search result list
-- User can click one of the search result list. When user clicks one one of the search result list, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
+- User can click one of the search result list. When user clicks one one of the search result list, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
 2-2. Search Result Page ('/search/:id' or '/search/group/:id')
 
@@ -140,7 +121,7 @@ The functionality and requirement for each page are as follows:
 
 2-3. Ranking Page ('/rank')
 - Users can check all the idol search rankings
-- User can click one of the idol in the page. When user clicks one of the idol, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
+- User can click one of the idol in the page. When user clicks one of the idol, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
 #### 3. **Video Indexing**
 
@@ -220,13 +201,13 @@ The functionality and requirement for each page are as follows:
 
 - Users can check my activities in `My Page('/mypage/:id')`
 - Users can see their favorite idols list in `List of my idols`
-- When user clicks one of the idol in `List of my idols`, user is redirected to `Search Result Page('/search/:id or '/search/group/:id'')`
+- When user clicks one of the idol in `List of my idols`, user is redirected to `Search Result Page('/search/member/:id or '/search/group/:id'')`
 - When user clicks `cancel-like` button next to idol's name, that idol is removed from `List of my idols` and user redirects to updated page.
 - Users can see their scraped articles list in `Scraped articles`
 - When user clicks one of the articles in `Scraped articles`, user is redirected to original page of article.
 - When user clicks `delete-article` button next to article, that article is removed from `Scraped articles` and user redirects to updated page
 - Users can see their comments in `My Comments`
-- When user clicks comment's content, user is redirected to `Search Result Page('/search/:id' or '/search/group/:id')`
+- When user clicks comment's content, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
 ### **Controller** <br />
 
@@ -258,30 +239,28 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickDeleteButton()`: Pops up delete-comment-confirm and if user clicks "confirm", call backend API(DELETE /api/comment/:comment_id/member/:member_id or DELETE /api/comment/:comment_id/group/:group_id)
 7. CrawledLinkItem
 - `onClickScrapButton()` : Call backend API(POST /:user_id/articles/:article_id)
-8. MyPage
-- `onClickBackButton()` : Redirect to `Main Page('/')`
-9. FavoriteIdol
-- `onClickCancelIdolButton()` : Call backend API(DELETE /:user_id/idols/:idol_id) and redirect to `My Page(/mypage/:id)`
-- `onClickFavoriteIdol()` : Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` of selected Idol.
-10. Article
-- `onClickDeleteArticleButton()`: Call backend API(DELETE /:user_id/articles/:article_id) and redirect to `My Page(/mypage/:id)`
-- `onClickScrapedArticle()`: Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` of selected article.
-11. MyComment
-- `onClickMyComment()`: Redirect to `Search Result Page('/search/:id' or '/search/group/:id')` where my comment at.
-12. VideoIndexingEntry
+8. FavoriteIdol
+- `onClickCancelIdolButton()` : Call backend API(DELETE api/mypage/idols/member or group/:idol_id) and redirect to `My Page(/mypage/:id)`
+- `onClickFavoriteIdol()` : Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` of selected Idol.
+9. Article
+- `onClickDeleteArticleButton()`: Call backend API(DELETE api/mypage/articles/member or group/:article_id) and redirect to `My Page(/mypage/:id)`
+- `onClickScrapedArticle()`: Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` of selected article.
+10. MyComment
+- `onClickMyComment()`: Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` where my comment at.
+11. VideoIndexingEntry
 - `onClickCutScenes`: Call backend API (POST /video/scene) and redirect to Scene Cut Result page (/video/result) when getting response.
 - `onClickExtractIdol`: Redirect to Search Idol page for video indexing (/video/search)
-13. SearchIdolForVideo
+12. SearchIdolForVideo
 - `onClickSearch`: Call backend API (GET /video/search/:keyword) and update search result.
-14. SearchResultForVideo
+13. SearchResultForVideo
 - `onClickIdol`: Call backend API (POST /video/idol) and redirect to Extract Idol Result page (/video/result) when getting response.
 - `onClickRequest`: Call backend API (POST /video/request).
-15. SceneCutResult
+14. SceneCutResult
 - `onClickSaveSelected`: Call backend API (POST /video/save).
-16. ExtractIdolResult
+15. ExtractIdolResult
 - `onClickShareTimelines`: Call backend API (POST /video/share).
 - `onClickSaveSelected`: Call backend API (POST /video/save).
-17. IndexedVideo:
+16. IndexedVideo:
 - `onClickScene`: Add the scene to selected scenes if the scene is not selected. Remove the scene from selected scenes if it is already seleted. In both cases, play the scene.
 
 ### **Backend Design** <br />
