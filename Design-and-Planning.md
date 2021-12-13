@@ -5,6 +5,7 @@
 *  Rev. 1.0 2021-10-30 - initial version
 *  Rev. 1.1 2021-11-13
 *  Rev. 1.2 2021-12-11
+*  Rev. 1.3 2021-12-14
 
 ## **Member**
 
@@ -211,8 +212,7 @@ The functionality and requirement for each page are as follows:
 
 ### **Controller** <br />
 
-![swpp wireframe (3)](https://user-images.githubusercontent.com/35980235/139518534-025dfb8c-471f-498b-82bd-789b0f47d67e.jpg)
-
+![swpp wireframe](https://user-images.githubusercontent.com/20149216/145837747-54d79a12-7ff8-46bd-8c12-3478fb6c5037.jpg)
 
 ## **Design Details** <br />
 
@@ -265,7 +265,7 @@ Algorithms required for implementation are written below, based on their compone
 
 ### **Backend Design** <br />
 
-![swpp wireframe (4)](https://user-images.githubusercontent.com/35980235/139518782-d3b18641-3e9a-49c1-9356-cc31b51f8bbe.jpg)
+![swpp wireframe (1)](https://user-images.githubusercontent.com/20149216/145837805-aec2a42d-062a-4f15-8ac3-4fb540a24c0c.jpg)
 
 ---
 
