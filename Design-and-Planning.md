@@ -38,43 +38,40 @@ The functionality and requirement for each page are as follows:
 
 | Field name  | Type |
 | ------------- | ------------- |
-| signin-email-input  | email (regex) |
-| signin-password-input  | password (string)  |
-| signin-submit-button  | Button (form submit)  |
-| signin-account-create-button  | Button |
-| signin-find-account-button  | Button |
+| email | Input |
+| password  | Input  |
+| submit-button  | Button |
+| signup-link | Link |
+
 
 - User can log in the VIDOL service
-- User can type email in `signin-email-input`
-- User can type password in `signin-password-input`
-- User can submit the form by click `signin-submit-button`
-- If user's account information is wrong, remain on the `signin page` and show the error message to the user.
+- User can type email in `email`
+- User can type password in `password`
+- User can submit the form by click `submit-button`
+- If user's account information is wrong, remain on the `Signin page` and show the error message to the user.
 - If user wanted to create new account, click `signin-account-create-button` and redirect to `signup page`.
-- If user forgot owned account, click `signin-find-account-button` and redirect to `find account page`.
 
 1-2. Signup Page ('/sign/join')
 
 | Field name  | Type |
 | ------------- | ------------- |
-| signup-email-input  | email (regex) |
-| signup-surname-input  | name (regex) |
-| signup-given-name-input  | name (regex) |
-| signup-password-input  | password (string, regex)  |
-| signup-re-password-input  | password (string, regex)  |
-| signup-submit-button  | Button (form submit)  |
-| signup-login-button  | Button |
-| signup-find-account-button  | Button |
+| email | Input |
+| first-name  | Input |
+| last-name  | Input |
+| password  | Input  |
+| re-enter-password | Input  |
+| submit-button  | Button |
+| signin-link | Link |
 
 - User can create an account by his/her information
-- User can type email in `signup-email-input`
-- User can type password in `signup-password-input` and `signup-re-password-input`
-- A value of `signup-password-input` and `signup-re-password-input`'s must be same.
-- User can type his/her name in `signup-surname-input` and `signup-given-name-input`
-- If user forgot owned account, click `signup-find-account-button` and redirect to `find account page`.
-- If user have had an account already, click `signup-login-button` and redirect to `signin page`.
-- After user click `signup-submit-button`, the form must check the validation of values of inputs.
-- If the value of  `signup-email-input` is conflict with exist accounts list from database, remain on the `signup page` and show the error message to user.
-- If there is no problem in all fields, create the account by the values in the form and redirect to `signin page`.
+- User can type email in `email`
+- User can type password in `password` and `re-enter-password`
+- A value of `password` and `re-enter-password`'s must be same.
+- User can type his/her name in `first-name` and `last-name`
+- If user have had an account already, click `signin-link` and redirect to `signin page`.
+- If user clicks `submit-button` to signup
+  - If the value of  `email` is conflict with exist accounts list from database, remain on the `signup page` and show the error message to user.
+  - If there is no problem in all fields, create the account by the values in the form and redirect to `signin page`.
 
 
 #### **2. Search & Ranking**
@@ -83,47 +80,61 @@ The functionality and requirement for each page are as follows:
 
 | Field name             | Type   |
 | ---------------------- | ------ |
-| go-rank-button         | Button |
 | search-input           | Input  |
 | search-button          | Button |
+| search-result | SearchResult |
+| go-videoIndexing         | Button |
+| go-rank-button         | Button |
+| name        | Button |
+
 
 - User can check the top 10 idol search rankings in `HotRankingList`
-- User can click one of the idol in the `HotRankingList`. When user clicks one of the idol in the `HotRankingList`, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
+- User can click one of the idol `name` in the `HotRankingList`. When user clicks one of the idol `name` in the `HotRankingList`, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 - User can click `go-rank-button` button. When user clicks `go-rank-button` button, user is redirected to `Ranking Page('/rank')`
 - User can type idol search keyword in `search-input` input and click `search-button` button
-- After searching, the user can check the search result list
-- User can click one of the search result lists. When user clicks one one of the search result list, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
+- After searching, the user can check the `search-result` list
+- User can click one of `search-result` list. When user clicks one one of `search-result` list, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
-2-2. Search Result Page ('/search/:id' or '/search/group/:id')
+2-2. Search Result Page ('/search/member/:id' or '/search/group/:id')
 
 | Field name             | Type   |
 | ---------------------- | ------ |
 | idol-like              | Button |
-| scrap                  | Button |
-| comment-input          | Input  |
-| comment-create         | Button |
-| comment-edit           | Button |
-| comment-delete         | Button |
-| go-video-indexing      | Button |
+| scrap-button                  | Button |
+| group-name                  | Link (only /search/member/:id)|
+| thumbnail                  | Link (only /search/group/:id)|
+| tweet                  | Tweet |
+| youtube-video    | Youtube Video |
+| content          | Input  |
+| submit-button         | Button |
+| edit-button           | Button |
+| delete-button         | Button |
 
-- User can see crawled information from the Internet, SNS, Youtube, and shared an indexed video
+- User can see crawled information from the Internet, Twitter, Youtube
 - User can click `idol-like` button
 - After clicking `idol-like` button, the current idol member or group is saved in My Page
-- User can click `scrap` button
-- After clicking `scrap` button, the corresponding article address is saved in My Page
+- User can click `scrap-button` button
+- After clicking `scrap-button` button, the corresponding article address is saved in My Page
+- If the user is in `Search Result Page('/search/member/:id')` and clicks `group-name` Link, user is redirected to `Search Result Page('/search/group/:id')`
+- if the user is in `Search Result Page('/search/group/:id')` and clicks member `thumbnail` Link, user is redirected to `Search Result Page('/search/member/:id')`
+- User can click `tweet`
+- After clicking `tweet`, the photo of the corresponding `tweet` is displayed in center
+- User can click `youtube-video`
+- After clicking `youtube-video`, the user is redirected to corresponding youtube
 - User can see comments for the corresponding idol
-- If the user types content in `comment-input` input and clicks the `comment-create` button, a new comment written by the user is posted to the current page
+- If the user types content in `content` input and clicks the `submit-button` button, a new comment written by the user is posted to the current page
 - If the user already wrote a comment, the user can click `comment-edit` button
 - After clicking `comment-edit` button, the corresponding comment becomes editable and the user can change comment content.
 - After changing comment content, the user can click `comment-edit` button and the corresponding comment becomes uneditable
-- If the user already wrote a comment, the user can click `comment-delete` button
-- After clicking `comment-delete` button, delete-comment-confirm pops up
-- After clicking "confirm" in delete-comment-confirm, the corresponding comment is deleted
-- User can click `go-video-indexing` button. When user clicks `go-video-indexing` button, user is redirected to `Video Indexing Page('/video')`
+- If the user already wrote a comment, the user can click `comment-delete` button and that comment is deleted
 
 2-3. Ranking Page ('/rank')
+| Field name             | Type   |
+| ---------------------- | ------ |
+|name             | Button |
 - Users can check all the idol search rankings
-- User can click one of the idols on the page. When user clicks one of the idol, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
+- User can click one of the idols `name` button on the page. When user clicks one of the idols `name` button, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
+
 
 #### 3. **Video Indexing**
 
