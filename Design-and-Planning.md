@@ -271,7 +271,7 @@ The algorithms required for implementation are written below, based on their com
 
 ### **Backend Design** <br />
 
-![swpp wireframe (1)](https://user-images.githubusercontent.com/20149216/145837805-aec2a42d-062a-4f15-8ac3-4fb540a24c0c.jpg)
+![Backend Design](https://user-images.githubusercontent.com/20149216/146506410-b1bb2892-f33a-41a3-af50-d55f567e7f43.jpg)
 
 ---
 
