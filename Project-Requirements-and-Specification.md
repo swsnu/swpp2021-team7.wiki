@@ -7,6 +7,8 @@ Vidol is a K-POP-related web service that helps idol fans enjoy their favorite i
        Rev. 1.1 2021-10-30
        Rev. 1.2 2021-11-13
        Rev. 1.3 2021-12-11
+       Rev. 1.3 2021-12-17
+
 
 
 
@@ -76,18 +78,17 @@ Specifically, Vidol can give the best user experience for those
 - Scenario
 
   - **GIVEN** the user is on `Sign up Page(/login)`
-  - **WHEN** the user types email, password, and name, then click submit button
+  - **WHEN** the user types email, password, frist_name, and last_name then click submit button
   - **THEN** if all fields' inputs are correct, create account and redirect to ```main page('/')```
 
 - Exceptions
   - User's input has the wrong email format
   - User's input has the wrong password format
-  - User's input has the wrong name format
+  - User's input has the wrong name(first_name, last_name) format
   - An account with the given email already exists
 
 - Acceptance test
-  - When a user clicks the submit button, loader appears and the server checks the email address is overlapped and creates an account
-  - When a user is typing the input fields, the correctness of the format appears to the user with color
+  - When a user clicks the submit button, the server checks the email address is overlapped and creates an account
 
 ---
 
@@ -276,13 +277,55 @@ Specifically, Vidol can give the best user experience for those
 
   - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN**
-  - **THEN** the User should see crawled information from Internet, Twitter, Youtube and shared indexed video.
+  - **THEN** the User should see crawled information from Internet, Twitter, and Youtube and comments.
 
 
 - Acceptance test
   - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
   - **WHEN**
-  - **THEN** the User should see `info from Internet tab`, `info from Twitter tab`, `info from Youtube tab`, `shared indexed video tab`.
+  - **THEN** the User should see `basic information and news`, `tweets`, `youtube videos`, `comments`, and `comment-input`.
+
+#### 1.2 Like idol
+
+- Meta specs
+
+  | Index        | Content                                    |
+  | ------------ | :----------------------------------------- |
+  | FeatureName  | User can like or dislike idol                      |
+  | Actors       | User                                       |
+  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and logined |
+
+- Scenario
+
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and logined and haven't liked the idol before
+  - **WHEN** the User clicks `toggleLike` button
+  - **THEN** the idol is added to the User's like idols list in `MyPage`
+
+- Acceptance test
+  - **GIVEN** the User is on IU `Search Result Page('/search/member/:id', '/search/group/:id')` and logined and haven't liked the idol before
+  - **WHEN** the User clicks `toggleLike` button
+  - **THEN** the IU is added to the User's like idols list in `MyPage`
+
+#### 1.3 Scrap news
+
+- Meta specs
+
+  | Index        | Content                                    |
+  | ------------ | :----------------------------------------- |
+  | FeatureName  | User can scrap news                    |
+  | Actors       | User                                       |
+  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and logined|
+
+- Scenario
+
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and logined and haven't scraped the news before
+  - **WHEN** the User clicks `toggleScrap` button
+  - **THEN** the news is added to the User's scrap list in `MyPage`
+
+- Acceptance test
+  - **GIVEN** the User is on IU `Search Result Page('/search/member/:id', '/search/group/:id')` and logined and haven't scraped the news1 before
+  - **WHEN** the User clicks `toggleScrap` button
+  - **THEN** the news1 is added to the User's scrap list in `MyPage`
 
 ### 2. Comment
 
