@@ -513,7 +513,7 @@ Specifically, Vidol can give the best user experience for those
 
 ### 1. Index Video by Scene Changes
 
-#### 1.1 Input Video by Link
+#### 1.1 Input Video by Link & get cut scene of video
 
 - Meta specs
 
@@ -535,7 +535,6 @@ Specifically, Vidol can give the best user experience for those
   - The user is not logged in(common for all features in video indexing - omitted later on)
 
 - Acceptance test
-  - When the user is not logged in, the user gets redirected to `login page('/login')`
   - 'Cut Scenes' button gets active when the user inputs a valid link
   - When a user clicks the button, the video scanning process starts and the user sees the loader until the process ends and finally gets redirected to the result page
 
@@ -573,12 +572,12 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | ------------------------------------ |
   | FeatureName  | Search idol to extract parts of      |
   | Actors       | User                                 |
-  | Precondition | User submitted the link of the video and click extract my idol parts button |
+  | Precondition | User submitted the link of the video and click `extract my idol parts` button |
 
 - Scenario
 
-  - **GIVEN**  the user submitted the link of the video and click extract my idol parts button
-  - **WHEN** the user types the keyword of idol and clicks the search button
+  - **GIVEN**  the user submitted the link of the video and click `extract my idol parts` button
+  - **WHEN** the user types the keyword of idol and clicks the `search` button
   - **THEN** the search result with each idol's availability(of the pre-trained model) appears
 
 - Exceptions
@@ -639,11 +638,11 @@ Specifically, Vidol can give the best user experience for those
 - Scenario
 
   - **GIVEN** User selects idols
-  - **WHEN** the user clicks get video clip of idol buttons
-  - **THEN** the user face recognition result of selected idols in youtube vidoe
+  - **WHEN** the user clicks `get video clip of idol` buttons
+  - **THEN** the user get face recognition result of selected idols in youtube vidoe
 
 - Acceptance test
-  - When the user clicks the get video clip of idol buttons, loader appears on the screen and when video processing is done, the user is redirected to the result page
+  - When the user clicks the `get video clip of idol` buttons, loader appears on the screen and when video processing is done, the user is redirected to the result page
 
 # User Interface Requirements
 ![swpp wireframe](https://user-images.githubusercontent.com/35980235/146490305-392dd1a4-dc79-4eb3-8da2-9b4a0d136686.jpg)
