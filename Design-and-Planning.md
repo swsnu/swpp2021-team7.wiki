@@ -26,7 +26,7 @@ Each square means Entity and Entities are connected by a line, which means Relat
 
 ### **View** <br />
 
-User interface for our view design is as follows:
+The user interface for our view design is as follows:
 ![swpp wireframe (2)](https://user-images.githubusercontent.com/35980235/139518374-84222e1c-cb50-41a2-b6a3-0868c5fd650d.jpg)
 
 
@@ -44,12 +44,12 @@ The functionality and requirement for each page are as follows:
 | signup-link | Link |
 
 
-- User can log in the VIDOL service
+- User can log in to the VIDOL service
 - User can type email in `email`
-- User can type password in `password`
+- User can type the password in `password`
 - User can submit the form by click `submit-button`
-- If user's account information is wrong, remain on the `Signin page` and show the error message to the user.
-- If user wanted to create new account, click `signin-account-create-button` and redirect to `signup page`.
+- If the user's account information is wrong, remain on the `Signin page` and show the error message to the user.
+- If the user wanted to create a new account, click `signin-account-create-button` and redirect to `signup page`.
 
 1-2. Signup Page ('/sign/join')
 
@@ -63,14 +63,14 @@ The functionality and requirement for each page are as follows:
 | submit-button  | Button |
 | signin-link | Link |
 
-- User can create an account by his/her information
+- User can create an account with his/her information
 - User can type email in `email`
-- User can type password in `password` and `re-enter-password`
-- A value of `password` and `re-enter-password`'s must be same.
+- User can type the password in `password` and `re-enter-password`
+- A value of `password` and `re-enter-password`'s must be the same.
 - User can type his/her name in `first-name` and `last-name`
-- If user have had an account already, click `signin-link` and redirect to `signin page`.
-- If user clicks `submit-button` to signup
-  - If the value of  `email` is conflict with exist accounts list from database, remain on the `signup page` and show the error message to user.
+- If the user has had an account already, click `signin-link` and redirect to `signin page`.
+- If the user clicks `submit-button` to signup
+  - If the value of  `email` is conflicts with the existing accounts list from the database, remain on the `signup page` and show the error message to the user.
   - If there is no problem in all fields, create the account by the values in the form and redirect to `signin page`.
 
 
@@ -91,7 +91,7 @@ The functionality and requirement for each page are as follows:
 - User can check the top 10 idol search rankings in `HotRankingList`
 - User can click one of the idol `name` in the `HotRankingList`. When user clicks one of the idol `name` in the `HotRankingList`, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 - User can click `go-rank-button` button. When user clicks `go-rank-button` button, user is redirected to `Ranking Page('/rank')`
-- User can type idol search keyword in `search-input` input and click `search-button` button
+- User can type idol search keyword in `search-input` input and click the `search-button` button
 - After searching, the user can check the `search-result` list
 - User can click one of `search-result` list. When user clicks one one of `search-result` list, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
@@ -111,22 +111,22 @@ The functionality and requirement for each page are as follows:
 | delete-button         | Button |
 
 - User can see crawled information from the Internet, Twitter, Youtube
-- User can click `idol-like` button
-- After clicking `idol-like` button, the current idol member or group is saved in My Page
-- User can click `scrap-button` button
-- After clicking `scrap-button` button, the corresponding article address is saved in My Page
+- User can click the `idol-like` button
+- After clicking the `idol-like` button, the current idol member or group is saved in My Page
+- User can click the `scrap-button` button
+- After clicking the `scrap-button` button, the corresponding article address is saved in My Page
 - If the user is in `Search Result Page('/search/member/:id')` and clicks `group-name` Link, user is redirected to `Search Result Page('/search/group/:id')`
 - if the user is in `Search Result Page('/search/group/:id')` and clicks member `thumbnail` Link, user is redirected to `Search Result Page('/search/member/:id')`
 - User can click `tweet`
-- After clicking `tweet`, the photo of the corresponding `tweet` is displayed in center
+- After clicking `tweet`, the photo of the corresponding `tweet` is displayed in the center
 - User can click `youtube-video`
-- After clicking `youtube-video`, the user is redirected to corresponding youtube
+- After clicking `youtube-video`, the user is redirected to the corresponding youtube
 - User can see comments for the corresponding idol
 - If the user types content in `content` input and clicks the `submit-button` button, a new comment written by the user is posted to the current page
-- If the user already wrote a comment, the user can click `comment-edit` button
-- After clicking `comment-edit` button, the corresponding comment becomes editable and the user can change comment content.
-- After changing comment content, the user can click `comment-edit` button and the corresponding comment becomes uneditable
-- If the user already wrote a comment, the user can click `comment-delete` button and that comment is deleted
+- If the user already wrote a comment, the user can click the `comment-edit` button
+- After clicking the `comment-edit` button, the corresponding comment becomes editable and the user can change comment content.
+- After changing comment content, the user can click the `comment-edit` button and the corresponding comment becomes uneditable
+- If the user already wrote a comment, the user can click the `comment-delete` button and that comment is deleted
 
 2-3. Ranking Page ('/rank')
 | Field name             | Type   |
@@ -148,8 +148,8 @@ The functionality and requirement for each page are as follows:
 
 - User can type the link of the video to get indexed.
 - If typing nothing or links with the wrong format, the buttons are disabled.
-- User can move to /video/result by clicking Cut Scenes Button.
-- User can move to /video/search by clicking the `Extract my idol parts` button.
+- User can move to `/video/result` by clicking Cut Scenes Button.
+- User can move to `/video/search` by clicking the `Extract my idol parts` button.
 - Server starts to get the video from the link and index it.
 - If the link is invalid, which means that the format is appropriate but the video is deleted or is private, an alert appears and the page does not change.
 
