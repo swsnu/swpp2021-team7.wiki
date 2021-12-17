@@ -231,6 +231,31 @@ Specifically, Vidol can give the best user experience for those
   - **WHEN** the User clicks "IU"
   - **THEN** the User shuold be redirected to `Search Result Page('/search/:id', '/search/group/:id')` containing "IU" information
 
+
+
+#### 2.2 Move to Video Indexing Page
+
+- Meta specs
+
+  | Index        | Content                                                      |
+  | ------------ | :----------------------------------------------------------- |
+  | FeatureName  | User can click `go-video-indexing-button` and be redirected to `Video Indexing Page('/video')` |
+  | Actors       | User                                                         |
+  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')`                   |
+
+- Scenario
+
+  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
+  - **WHEN** the User clicks `go-video-indexing-button` button
+  - **THEN** the User should be redirected to `Video Indexing Page('/video')`.
+
+- Exceptions
+    - The user is not logged in
+
+- Acceptance test
+  - When logged in user clicks the button, the user gets redirected to Video Indexing Page
+  - When the user not logged in clicks the button, the user gets redirected to the login page
+
 ---
 
 ## Search Result Page
@@ -266,7 +291,7 @@ Specifically, Vidol can give the best user experience for those
 
   | Index        | Content                                                     |
   | ------------ | :---------------------------------------------------------- |
-  | FeatureName  | User can type a comment or like comment                     |
+  | FeatureName  | User can type a comment and create comment                  |
   | Actors       | User                                                        |
   | Precondition | User logged in , User is on `Search Result Page('/search/main/:id', '/search/group/:id')` |
 
@@ -326,45 +351,12 @@ Specifically, Vidol can give the best user experience for those
 
   - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and  the User is author of the comment
   - **WHEN** the User clicks `comment-delete` button next to the comment
-  - **THEN** `delete-comment-confirm` pops up.<br><br>
-  - **GIVEN** the `delete-comment-confirm` poped up on `Search Result Page('/search/member/:id', '/search/group/:id')`
-  - **WHEN** the User clicks `confirm` button
-  - **THEN** the comment is deleted.
+  - **THEN** comment is deleted.<br><br>
 
 - Acceptance test
   - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')` and  User is author of comment1
   - **WHEN** the User clicks `comment-delete` button next to the comment1
-  - **THEN** confirm[Are you sure to delete this comment?] pops up.<br><br>
-  - **GIVEN** the `delete-comment-confirm` poped up on `Search Result Page('/search/:id', '/search/group/:id')`
-  - **WHEN** the User clicks `confirm` button
-  - **THEN** the comment1 is deleted.
-
-### 3. Move page
-
-#### 3.1 Move to Video Indexing Page
-
-- Meta specs
-
-  | Index        | Content                                                      |
-  | ------------ | :----------------------------------------------------------- |
-  | FeatureName  | User can click `go-video-indexing-button` and be redirected to `Video Indexing Page('/video')` |
-  | Actors       | User                                                         |
-  | Precondition | User is on `Search Result Page('/search/member/:id', '/search/group/:id')`                   |
-
-- Scenario
-
-  - **GIVEN** the User is on `Search Result Page('/search/member/:id', '/search/group/:id')`
-  - **WHEN** the User clicks `go-video-indexing-button` button
-  - **THEN** the User should be redirected to `Video Indexing Page('/video')`.
-
-- Exceptions
-    - The user is not logged in
-
-- Acceptance test
-  - When logged in user clicks the button, the user gets redirected to Video Indexing Page
-  - When the user not logged in clicks the button, the user gets redirected to the login page
-
----
+  - **THEN** comment1 is deleted.<br><br>
 
 ## My Page
 
@@ -547,52 +539,6 @@ Specifically, Vidol can give the best user experience for those
   - 'Cut Scenes' button gets active when the user inputs a valid link
   - When a user clicks the button, the video scanning process starts and the user sees the loader until the process ends and finally gets redirected to the result page
 
-
-#### 1.2 Edit Video
-
-- Meta specs
-
-  | Index        | Content                                                  |
-  | ------------ | -------------------------------------------------------- |
-  | FeatureName  | Edit video with the indexing                             |
-  | Actors       | User                                                     |
-  | Precondition | User is on `Video Indexing Result Page('/video/result')` |
-
-- Scenario
-
-  - **GIVEN** the user is on Video Indexing - Result Page.
-  - **WHEN** the user checks videos and picks the parts to keep by clicking scenes
-  - **THEN** the selected scenes are marked with colors and the total length of the selected parts appears
-
-- Acceptance test
-  - When the user clicks a scene, it gets played immediately in the player on top
-  - When the user right-clicks the scene not selected, the scene gets colored
-  - When the user right-clicks the scene already selected, the scene gets back to the initial state(white)
-
-
- #### 1.3 Save Video
-
-- Meta specs
-
-  | Index        | Content                                                  |
-  | ------------ | -------------------------------------------------------- |
-  | FeatureName  | Save Video of Selected Parts                             |
-  | Actors       | User                                                     |
-  | Precondition | User is on `Video Indexing Result Page('/video/result')` |
-
-- Scenario
-
-  - **GIVEN** the user is on Video Indexing - Result Page
-  - **WHEN** the user clicks 'Save Selected Scenes' button
-  - **THEN** downloading the video of selected scenes in the user's device starts
-
-- Exceptions
-  - No scene is selected
-
-- Acceptance test
-  - When the user clicks the 'Save Selected Scenes' button, loader appears on the screen, and downloading starts when the video is ready
-
-
 ### 2. Extract Parts of Selected Idol
 
 #### 2.1 Input Video by Link
@@ -627,16 +573,16 @@ Specifically, Vidol can give the best user experience for those
   | ------------ | ------------------------------------ |
   | FeatureName  | Search idol to extract parts of      |
   | Actors       | User                                 |
-  | Precondition | User submitted the link of the video |
+  | Precondition | User submitted the link of the video and click extract my idol parts button |
 
 - Scenario
 
-  - **GIVEN** the user is on Video Indexing - Search Page
+  - **GIVEN**  the user submitted the link of the video and click extract my idol parts button
   - **WHEN** the user types the keyword of idol and clicks the search button
   - **THEN** the search result with each idol's availability(of the pre-trained model) appears
 
 - Exceptions
-  - The keyword has less than 1 letters
+  - The keyword has less than 0 letters
 
 - Acceptance test
   - When the user clicks the search button, a list of idols matching the keyword appears at the bottom of the search bar
@@ -675,78 +621,29 @@ Specifically, Vidol can give the best user experience for those
 
   - **GIVEN** the user searched idol and is seeing the search result
   - **WHEN** the user clicks one of the idols
-  - **THEN** the user is redirected to the result page
+  - **THEN** the selected idol is added
 
 - Acceptance test
-  - When the user clicks the idol, loader appears on the screen and when video processing is done, the user is redirected to the result page
+  - When the user clicks the idol, the idol is added in the list that means selected idols
 
-#### 2.5 Edit Video
+#### 2.5 Get face recognition result
 
 - Meta specs
 
-  | Index        | Content                                                  |
-  | ------------ | -------------------------------------------------------- |
-  | FeatureName  | Edit video with the indexing                             |
-  | Actors       | User                                                     |
-  | Precondition | User is on `Video Indexing Result Page('/video/result')` |
+  | Index        | Content                                            |
+  | ------------ | -------------------------------------------------- |
+  | FeatureName  | Get face recognition result                    |
+  | Actors       | User                                               |
+  | Precondition | User selects idols |
 
 - Scenario
 
-    - **GIVEN** the user is on Video Indexing - Result Page
-    - **WHEN** the user checks videos and picks the parts to keep by clicking scenes
-    - **THEN** the selected scenes are marked with checkmark and total length of the selected parts appears
+  - **GIVEN** User selects idols
+  - **WHEN** the user clicks get video clip of idol buttons
+  - **THEN** the user face recognition result of selected idols in youtube vidoe
 
 - Acceptance test
-  - The parts with the selected idol is colored
-  - When the user clicks a scene, it gets played immediately in the player on top
-  - When the user right-clicks the scene not selected, a checkmark added on the scene
-  - When the user right-clicks the scene already selected, the scene gets back to the initial state(no checkmark)
-
-
- #### 2.6 Save Video
-
-- Meta specs
-
-  | Index        | Content                                                  |
-  | ------------ | -------------------------------------------------------- |
-  | FeatureName  | Save Video of Selected Parts                             |
-  | Actors       | User                                                     |
-  | Precondition | User is on `Video Indexing Result Page('/video/result')` |
-
-- Scenario
-
-  - **GIVEN** the user is on Video Indexing - Result Page
-  - **WHEN** the user clicks 'Save Selected Scenes' button
-  - **THEN** downloading the video of selected scenes in the user's device starts.
-
-- Exceptions
-  - No scene is selected
-
-- Acceptance test
-  - When the user clicks the 'Save Selected Scenes' button, loader appears on the screen, and downloading starts when the video is ready
-
-#### 2.7 Share Timelines
-
-- Meta specs
-
-  | Index        | Content                                                  |
-  | ------------ | -------------------------------------------------------- |
-  | FeatureName  | Share timelines of the indexed video                            |
-  | Actors       | User                                                     |
-  | Precondition | User is on `Video Indexing Result Page('/video/result')` |
-
-- Scenario
-
-  - **GIVEN** the user is on Video Indexing - Result Page
-  - **WHEN** the user clicks 'Share Timelines' button
-  - **THEN** The timeline is stored and matched to the selected idol.
-
-- Exceptions
-  - The video is already shared by others. (Configure by the link)
-
-- Acceptance test
-  - When the user clicks the 'Share Timelines' button, loader appears on the screen. When saving process is done, loader disappears and alert notifying that it is done appears.
-  - When the video is already shared,  alert notifying that it is already shared appears and nothing happens.
+  - When the user clicks the get video clip of idol buttons, loader appears on the screen and when video processing is done, the user is redirected to the result page
 
 # User Interface Requirements
 ![swpp wireframe](https://user-images.githubusercontent.com/35980235/146490305-392dd1a4-dc79-4eb3-8da2-9b4a0d136686.jpg)
