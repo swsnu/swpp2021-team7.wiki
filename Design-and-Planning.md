@@ -6,6 +6,7 @@
 *  Rev. 1.1 2021-11-13
 *  Rev. 1.2 2021-12-11
 *  Rev. 1.3 2021-12-14
+*  Rev. 1.3 2021-12-17
 
 ## **Member**
 
@@ -37,19 +38,17 @@ The functionality and requirement for each page are as follows:
 
 | Field name  | Type |
 | ------------- | ------------- |
-| signin-email-input  | email (regex) |
-| signin-password-input  | password (string)  |
-| signin-submit-button  | Button (form submit)  |
-| signin-account-create-button  | Button |
-| signin-find-account-button  | Button |
+| email| Input |
+| password| Input |
+| submit-button  | Button |
+| signup-link| Link |
 
 - User can log in the VIDOL service
-- User can type email in `signin-email-input`
-- User can type password in `signin-password-input`
-- User can submit the form by click `signin-submit-button`
+- User can type email in `email`
+- User can type password in `password`
+- User can submit the form by click `submit-button`
 - If user's account information is wrong, remain on the `signin page` and show the error message to the user.
-- If user wanted to create new account, click `signin-account-create-button` and redirect to `signup page`.
-- If user forgot owned account, click `signin-find-account-button` and redirect to `find account page`.
+- If user wanted to create new account, click `signup-link` and redirect to `signup page`.
 
 1-2. Signup Page ('/sign/join')
 
