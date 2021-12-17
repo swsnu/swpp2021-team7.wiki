@@ -204,10 +204,10 @@ The functionality and requirement for each page are as follows:
 - Users can check my activities in `My Page('/mypage/:id')`
 - Users can see their favorite idols list in `List of my idols`
 - When user clicks one of the idol in `List of my idols`, user is redirected to `Search Result Page('/search/member/:id or '/search/group/:id'')`
-- When a user clicks `cancel-like` button next to the idol's name, that idol is removed from `List of my idols`, and the user redirects to the updated page.
+- When a user clicks the `cancel-like` button next to the idol's name, that idol is removed from `List of my idols`, and the user redirects to the updated page.
 - Users can see their scraped articles list in `Scraped articles`
 - When a user clicks one of the articles in `Scraped articles`, the user is redirected to the original page of the article.
-- When a user clicks `delete-article` button next to the article, that article is removed from `Scraped articles`, and the user redirects to the updated page
+- When a user clicks the `delete-article` button next to the article, that article is removed from `Scraped articles`, and the user redirects to the updated page
 - Users can see their comments in `My Comments`
 - When user clicks comment's content, user is redirected to `Search Result Page('/search/member/:id' or '/search/group/:id')`
 
@@ -218,11 +218,11 @@ The functionality and requirement for each page are as follows:
 
 ### **Frontend Components** <br />
 
-Tables below are the frontend components. The attributes and the methods of each component are listed in each box.
+The tables below are the frontend components. The attributes and the methods of each component are listed in each box.
 ![Frontend Component](https://user-images.githubusercontent.com/20149216/146502552-f51f4fa2-2b5f-4468-80de-1b4b12fc6d89.jpg)
 
 ### **Frontend Algorithms** <br />
-Algorithms required for implementation are written below, based on their component.
+The algorithms required for implementation are written below, based on their component.
 1. Main
 - `handleSubmit`: Call backend API(GET /api/search-result/search/:keyword)
 - `onClickGoVideoIndexingButton`: Ridirect to `Video Indexing Page ('/video')`
@@ -231,48 +231,42 @@ Algorithms required for implementation are written below, based on their compone
 3. RankItem
 - `onClickName`: Redirect to `Search Result Page ('/search/:id' or '/search/group/:id')`
 4. SearchResult
-- `onClickIdolLikeButton` : Call backend API(GET api/search-result/:isGroup/:instance_id)
+- `toggleLike` : Call backend API(GET api/search-result/:isGroup/toggle-like/:instance_id)
 5. CommentList
-- `onClickCreateCommentButton`: Call backend API(POST api/search-result/comment/:isGroup/:instance_id) with comment content.
+- `onSubmit: Call backend API(POST api/search-result/comment/:isGroup/:instance_id) with comment content.
 6. Comment
-- `onClickEditButton`: If comment is not editable, make comment editable. If comment is editable, call backend API(PUT /api/comment/:comment_id/member/:member_id or PUT /api/comment/:comment_id/group/:group_id)
-- `onClickDeleteButton`: Pops up delete-comment-confirm and if user clicks "confirm", call backend API(DELETE /api/comment/:comment_id/member/:member_id or DELETE /api/comment/:comment_id/group/:group_id)
+- `onEdit`: If comment is not editable, make comment editable. If comment is editable, call backend API(PUT /api/comment/:comment_id/member/:member_id or PUT /api/comment/:comment_id/group/:group_id)
+- `onDelete`: Pops up delete-comment-confirm and if user clicks "confirm", call backend API(DELETE /api/comment/:comment_id/member/:member_id or DELETE /api/comment/:comment_id/group/:group_id)
 7. CrawledLinkItem
-- `onClickScrapButton` : Call backend API(POST /:user_id/articles/:article_id)
+- `toggleScrap` : Call backend API(POST /:user_id/toggle-scrap/:article_id)
 8. FavoriteIdol
-- `onClickCancelIdolButton` : Call backend API(DELETE api/mypage/idols/member or group/:idol_id) and redirect to `My Page(/mypage/:id)`
-- `onClickFavoriteIdol` : Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` of selected Idol.
+- `redirectSearchResult`: Redirect to `Search Result Page('/search/:isGroup/:id')` of selected Idol.
 9. Article
-- `onClickDeleteArticleButton`: Call backend API(DELETE api/mypage/articles/member or group/:article_id) and redirect to `My Page(/mypage/:id)`
-- `onClickScrapedArticle`: Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` of selected article.
+- `onClickDeleteArticleButton`: Call backend API(DELETE api/mypage/articles/:isGroup/:article_id) and redirect to `My Page(/mypage/:id)`
+- `onClickScrapedArticle`: Redirect to `Search Result Page('/search/:isGroup/:id')` of selected article.
 10. MyComment
-- `onClickMyComment`: Redirect to `Search Result Page('/search/member/:id' or '/search/group/:id')` where my comment at.
+- `onClickMyComment`: Redirect to `Search Result Page('/search/:isGroup/:id')` where my comment at.
 11. VideoIndexingEntry
-- `onClickCutScenes`: Call backend API (POST /video/scene) and redirect to Scene Cut Result page (/video/result) when getting response.
-- `onClickExtractIdol`: Redirect to Search Idol page for video indexing (/video/search)
+- `onClickCutScenes`: Call backend API (POST api/video/scene) and redirect to `Scene Cut Result page('/video/result')` when getting response.
+- `onClickExtractIdol`: Redirect to `Search Idol page(/video/search)` for video indexing.
 12. SearchIdolForVideo
-- `onClickSearch`: Call backend API (GET /video/search/:keyword) and update search result.
+- `onClickSearch`: Call backend API (GET api/search-result/search/:keyword) and update search result.
 13. SearchResultForVideo
-- `onClickIdol`: Call backend API (POST /video/idol) and redirect to Extract Idol Result page (/video/result) when getting response.
-- `onClickRequest`: Call backend API (POST /video/request).
+- `onClickIdol`: Call backend API (POST api/video/idol) and redirect to Extract Idol Result page (/video/result) when getting response.
+- `onClickRequest`: Call backend API (POST api/video/search-result/request-support).
 14. SceneCutResult
-- `onClickSaveSelected`: Call backend API (POST /video/save).
+- `onClickSaveSelected`: Call backend API (POST api/video/recognition).
 15. ExtractIdolResult
-- `onClickShareTimelines`: Call backend API (POST /video/share).
-- `onClickSaveSelected`: Call backend API (POST /video/save).
-16. IndexedVideo:
-- `onClickScene`: Add the scene to selected scenes if the scene is not selected. Remove the scene from selected scenes if it is already seleted. In both cases, play the scene.
-17. Signin
+- `onClickSaveSelected`: Call backend API (POST api/video/recognition).
+16. Sign in
 - `handleSubmit`: Call backend API (POST api/account/signin) with email & password.
-18. Signup
+17. Sign up
 - `handleSubmit`: Call backend API (POST api/account/signup) with email, password, name
-19. Header 
+18. Header 
 - `redirectMain`: Redirect to `Main Page('/')`
 - `redirectMyPage`: Redirect to `My Page('/mypage/:id')`
 - `handleLogin`: Call backend API (POST api/account/signout)
-- `handleLogin`: Ridirect to `Sign In Page('/signin')`
-
-
+- `handleLogin`: Redirect to `Sign In Page('/signin')`
 
 
 ### **Backend Design** <br />
@@ -283,9 +277,9 @@ Algorithms required for implementation are written below, based on their compone
 
 ## Implementation Plan
 
- We are going to make planned outcomes for each sprint. There are several features that we should implement. First, we are going to work on basic features. At sprint 2, we focused on designing and planning for our service such as Controllers, Models, and Backend designs. Moreover, we are going to set up skeleton code for our web application by React and Django. In sprint 3, we planned that implement about users’ authentication function and view, and users’ information page (my page). AI module that could be working face recognition and indexing video by scene change is hard and essential part of our project, so we are going to prepare data for training our AI models. At sprint 4, we implement Main page and Search result. At the end of sprint4, the face recognition model and indexing video model will be implemented simply and begin testing. At sprint 5, idols’ ranking algorithm will be applied our service. Finally inspecting for all code used in our project will be done.
+ We are going to make planned outcomes for each sprint. There are several features that we should implement. First, we are going to work on basic features. At sprint 2, we focused on designing and planning for our services such as Controllers, Models, and Backend designs. Moreover, we are going to set up skeleton code for our web application by React and Django. In sprint 3, we planned that implement about users’ authentication function and view, and users’ information page (my page). AI module that could be working face recognition and indexing video by scene change is a hard and essential part of our project, so we are going to prepare data for training our AI models. In sprint 4, we implement the Main page and Search results. At the end of sprint4, the face recognition model and indexing video model will be implemented simply and begin testing. In sprint 5, the idols’ ranking algorithm will be applied to our service. Finally inspecting for all code used in our project will be done.
 
-Testing is an important step for our project, so unit tests and integration tests are required. Implementation plan is organized in table below, you can check difficulties of each part and when we implemented.
+Testing is an important step for our project, so unit tests and integration tests are required. The implementation plan is organized in the table below, you can check the difficulties of each part and when we implemented it.
 
 ![implementation_plan](https://user-images.githubusercontent.com/20149216/139517081-043a3a30-14c8-41dc-bf3b-ada173609323.jpg)
 
