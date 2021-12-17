@@ -238,7 +238,7 @@ The algorithms required for implementation are written below, based on their com
 - `onEdit`: If comment is not editable, make comment editable. If comment is editable, call backend API(PUT /api/comment/:comment_id/member/:member_id or PUT /api/comment/:comment_id/group/:group_id)
 - `onDelete`: Pops up delete-comment-confirm and if user clicks "confirm", call backend API(DELETE /api/comment/:comment_id/member/:member_id or DELETE /api/comment/:comment_id/group/:group_id)
 7. CrawledLinkItem
-- `toggleScrap` : Call backend API(POST /:user_id/toggle-scrap/:article_id)
+- `toggleScrap` : Call backend API(POST api/:user_id/toggle-scrap/:article_id)
 8. FavoriteIdol
 - `redirectSearchResult`: Redirect to `Search Result Page('/search/:isGroup/:id')` of selected Idol.
 9. Article
