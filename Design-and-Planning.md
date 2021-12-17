@@ -233,7 +233,7 @@ The algorithms required for implementation are written below, based on their com
 4. SearchResult
 - `toggleLike` : Call backend API(GET api/search-result/:isGroup/toggle-like/:instance_id)
 5. CommentList
-- `onSubmit: Call backend API(POST api/search-result/comment/:isGroup/:instance_id) with comment content.
+- `onSubmit`: Call backend API(POST api/search-result/comment/:isGroup/:instance_id) with comment content.
 6. Comment
 - `onEdit`: If comment is not editable, make comment editable. If comment is editable, call backend API(PUT /api/comment/:comment_id/member/:member_id or PUT /api/comment/:comment_id/group/:group_id)
 - `onDelete`: Pops up delete-comment-confirm and if user clicks "confirm", call backend API(DELETE /api/comment/:comment_id/member/:member_id or DELETE /api/comment/:comment_id/group/:group_id)
