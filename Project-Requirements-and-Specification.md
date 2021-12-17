@@ -749,6 +749,6 @@ Specifically, Vidol can give the best user experience for those
   - When the video is already shared,  alert notifying that it is already shared appears and nothing happens.
 
 # User Interface Requirements
-![swpp wireframe - Frame 1](https://user-images.githubusercontent.com/52434833/137576862-bdc16bab-3fec-4d32-b677-04bae43652b8.jpg)
+![swpp wireframe](https://user-images.githubusercontent.com/35980235/146490305-392dd1a4-dc79-4eb3-8da2-9b4a0d136686.jpg)
 You can check the original version at: https://miro.com/app/board/o9J_lsOtDfA=/?invite_link_id=908977330974
 
